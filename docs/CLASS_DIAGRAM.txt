@@ -1,0 +1,64 @@
+RayTracerCpp - Class diagram (ASCII)
+
++----------------+       +----------------+       +-------------------+
+|     Vec3       |       |      Ray       |       |     HitRecord     |
+|----------------|       |----------------|       |-------------------|
+| - x,y,z: double| *---  | - origin: Vec3 |       | - p: Vec3         |
+|----------------|       | - direction: V |       | - normal: Vec3    |
+| + operator+()  |       +----------------+       | - t: double       |
+| + operator-()  |                               | - mat_ptr: shared_ptr<Material> |
+| + dot()        |               |               | - u,v: double     |
+| + cross()      |               |               | - front_face: bool|
+| + length()     |               |               +-------------------+
++----------------+               |                       ^
+        |                       |                       |
+        |                       |                       |
+        |                       V                       |
+        |               +----------------+              |
+        |               |   Hittable    |              |
+        |               |----------------|              |
+        +-------------<>| - bbox: AABB   |              |
+                        |----------------|              |
+                        | + hit(): bool  |--------------+
+                        | + bounding_box()|
+                        +----------------+
+                                  ^
+                                  |
+              +-------------------+-----------------+
+              |                                     |
+    +-------------------+                 +-------------------+
+    |      Sphere       |                 |      BVHNode      |
+    |-------------------|                 |-------------------|
+    | - center: Vec3    |                 | - left: shared_ptr|
+    | - radius: double  |                 | - right: shared_ptr|
+    | - mat_ptr: Material|                | - bbox: AABB      |
+    |-------------------|                 |-------------------|
+    | + hit()           |                 | + hit()           |
+    | + bounding_box()  |                 +-------------------+
+    +-------------------+
+
+Materials hierarchy:
+
+    Material (abstract)
+      |-- Lambertian (texture albedo)
+      |-- Metal (albedo, fuzz)
+      |-- Dielectric (refraction index)
+      |-- DiffuseLight (emissive texture)
+
+Textures hierarchy:
+
+    Texture (abstract)
+      |-- SolidColor
+      |-- CheckerTexture
+
+Utilities:
+
+    Camera  - generates rays (lens, fov, focus distance)
+    AABB    - axis-aligned bounding box for BVH
+    BVHNode - acceleration structure, partitions Hittable list
+    PPM writer - writes P6 binary images
+
+Notes:
+- HittableList aggregates multiple Hittable objects and implements hit by testing children.
+- Ray-scene interaction uses recursion limited by max_depth for reflections/refractions.
+- Multithreading implemented in main.cpp via tiles and worker threads.

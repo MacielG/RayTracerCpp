@@ -1,0 +1,8 @@
+# Minimal Doxygen config generated for RayTracerCpp
+PROJECT_NAME = "RayTracerCpp"
+OUTPUT_DIRECTORY = docs/doxygen
+GENERATE_LATEX = NO
+RECURSIVE = YES
+INPUT = include src README.md
+QUIET = YES
+GENERATE_TREEVIEW = NO
