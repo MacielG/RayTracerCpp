@@ -1,0 +1,37 @@
+# Build artifacts
+build/
+**/Build/
+
+# Output images
+output/
+
+# Visual Studio / MSVC
+*.vcxproj*
+*.vcxproj.filters
+*.sln
+*.user
+.vs/
+
+# Object / binary files
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+
+# CMake generated
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Logs and temporary
+*.log
+*.tmp
+
+# IDEs
+.vscode/
+
+# Python cache
+__pycache__/

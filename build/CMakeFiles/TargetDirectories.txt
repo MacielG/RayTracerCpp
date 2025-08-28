@@ -1,5 +1,0 @@
-C:/Users/Guilherme/Documents/RayTracerCpp/build/CMakeFiles/RayTracerCpp.dir
-C:/Users/Guilherme/Documents/RayTracerCpp/build/CMakeFiles/tests.dir
-C:/Users/Guilherme/Documents/RayTracerCpp/build/CMakeFiles/INSTALL.dir
-C:/Users/Guilherme/Documents/RayTracerCpp/build/CMakeFiles/ALL_BUILD.dir
-C:/Users/Guilherme/Documents/RayTracerCpp/build/CMakeFiles/ZERO_CHECK.dir
